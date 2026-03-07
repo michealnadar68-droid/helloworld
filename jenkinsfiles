@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('checkout') {
+            steps {
+                git 'https://github.com/michealnadar68-droid/helloworld.git'
+            }
+        }
+         stage('Build') {
+            steps {
+                echo 'compling in program'
+                bat 'javac hello.java'
+            }
+        }
+         stage('execute') {
+            steps {
+                echo 'executing ...'
+                bat 'hello.javac'
+            }
+        }
+        
+    }
+}
